@@ -56,9 +56,7 @@ def build_regime_views(
     m_k_values = _as_float_array(m_k, "m_k")
     delta_k_values = _as_float_array(delta_k, "delta_k")
     class_accuracy = (
-        _as_float_array(class_acc_lower, "class_acc_lower")
-        if class_acc_lower is not None
-        else None
+        _as_float_array(class_acc_lower, "class_acc_lower") if class_acc_lower is not None else None
     )
 
     try:
