@@ -1,3 +1,5 @@
+# C0-C7 Benchmark Results
+
 | Scenario | Method | True risk | Bias | RMSE | Coverage | Conditional coverage | Mean width | CORRECT / BOUND / ABSTAIN | Governance/privacy pass |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | C0_baseline | Naive_Observed_Mean | 0.4525 | -0.0001 | 0.0081 | 1.0000 | 1.0000 | 0.0713 | - | 0.0% |
