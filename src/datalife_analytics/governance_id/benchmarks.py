@@ -687,6 +687,8 @@ def run_c0_c7_benchmarks(
 def render_c0_c7_markdown(summary: dict[str, Any]) -> str:
     """Render a compact, paper-ready table from a benchmark summary."""
     lines = [
+        "# C0-C7 Governed Inference Benchmark Results",
+        "",
         "| Scenario | Method | True risk | Bias | RMSE | Coverage | "
         "Conditional coverage | Mean width | CORRECT / BOUND / ABSTAIN | "
         "Governance/privacy pass |",

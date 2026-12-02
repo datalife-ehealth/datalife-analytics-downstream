@@ -47,6 +47,13 @@ def test_c0_c7_benchmarks_are_reproducible_and_exercise_each_mode():
     )
 
     table = render_c0_c7_markdown(first)
+    assert table.splitlines()[:3] == [
+        "# C0-C7 Governed Inference Benchmark Results",
+        "",
+        "| Scenario | Method | True risk | Bias | RMSE | Coverage | "
+        "Conditional coverage | Mean width | CORRECT / BOUND / ABSTAIN | "
+        "Governance/privacy pass |",
+    ]
     assert "| Scenario | Method | True risk |" in table
     assert "C6_classification_error" in table
     assert "CORRECT / BOUND / ABSTAIN" in table

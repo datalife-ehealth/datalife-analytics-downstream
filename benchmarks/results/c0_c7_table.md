@@ -1,4 +1,4 @@
-# C0-C7 Benchmark Results
+# C0-C7 Governed Inference Benchmark Results
 
 | Scenario | Method | True risk | Bias | RMSE | Coverage | Conditional coverage | Mean width | CORRECT / BOUND / ABSTAIN | Governance/privacy pass |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
