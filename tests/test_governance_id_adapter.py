@@ -78,7 +78,7 @@ def test_slice_contract_requires_query_time_for_temporal_validation():
     frame = _slice()
 
     with pytest.raises(TypeError):
-        validate_governed_slice(frame, ["baseline_score"])
+        validate_governed_slice(frame, ["baseline_score"])  # type: ignore[call-arg]
     with pytest.raises(GovernedSliceError, match="query_time"):
         validate_governed_slice(frame, ["baseline_score"], query_time=None)
 
@@ -159,4 +159,4 @@ def test_adapter_rejects_tilde_p_when_reason_share_does_not_match_slice():
 
 def test_sensitivity_and_reason_inputs_are_required_explicitly():
     with pytest.raises(TypeError):
-        build_regime_views(_slice(), ["baseline_score"])
+        build_regime_views(_slice(), ["baseline_score"])  # type: ignore[call-arg]

@@ -1,0 +1,487 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "n_replications": 50,
+  "n_samples": 1000,
+  "scenarios": [
+    {
+      "scenario": "C0_baseline",
+      "replications": 50,
+      "n_samples": 1000,
+      "mean_eligible_n": 1000.0,
+      "mean_eligible_fraction": 1.0,
+      "methods": [
+        {
+          "method": "Naive_Observed_Mean",
+          "true_risk": 0.45254000000000005,
+          "bias": -0.0001426017539692448,
+          "rmse": 0.008058039654382385,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.07129200778968513,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "Unprotected_AIPW",
+          "true_risk": 0.45254000000000005,
+          "bias": 0.00011546382680071576,
+          "rmse": 0.007742623249725385,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.07070266067734607,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "DATALYFE_Three_Mode",
+          "true_risk": 0.45254000000000005,
+          "bias": 0.00011546382680071576,
+          "rmse": 0.007742623249725385,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.07070266067734607,
+          "mode_percentages": {
+            "CORRECT": 1.0,
+            "BOUND": 0.0,
+            "ABSTAIN": 0.0
+          },
+          "governance_privacy_pass_rate": 1.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        }
+      ]
+    },
+    {
+      "scenario": "C1_temporal_revocation",
+      "replications": 50,
+      "n_samples": 1000,
+      "mean_eligible_n": 642.44,
+      "mean_eligible_fraction": 0.64244,
+      "methods": [
+        {
+          "method": "Naive_Observed_Mean",
+          "true_risk": 0.4554759976747645,
+          "bias": -0.0011701838238075658,
+          "rmse": 0.007530529999581835,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.08908686010228214,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "Unprotected_AIPW",
+          "true_risk": 0.4554759976747645,
+          "bias": -0.0016335564015292447,
+          "rmse": 0.007934429177840582,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.08846918579074545,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "DATALYFE_Three_Mode",
+          "true_risk": 0.4554759976747645,
+          "bias": -0.0016335564015292447,
+          "rmse": 0.007934429177840582,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.08846918579074545,
+          "mode_percentages": {
+            "CORRECT": 1.0,
+            "BOUND": 0.0,
+            "ABSTAIN": 0.0
+          },
+          "governance_privacy_pass_rate": 1.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        }
+      ]
+    },
+    {
+      "scenario": "C2_emergency_access",
+      "replications": 50,
+      "n_samples": 1000,
+      "mean_eligible_n": 773.34,
+      "mean_eligible_fraction": 0.77334,
+      "methods": [
+        {
+          "method": "Naive_Observed_Mean",
+          "true_risk": 0.45824780117843383,
+          "bias": 0.0004650060145868451,
+          "rmse": 0.011830305969999599,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.08100335477405228,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "Unprotected_AIPW",
+          "true_risk": 0.45824780117843383,
+          "bias": -3.3588281727719994e-05,
+          "rmse": 0.011431219019824253,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.08041175137259464,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "DATALYFE_Three_Mode",
+          "true_risk": 0.45824780117843383,
+          "bias": -3.3588281727719994e-05,
+          "rmse": 0.011431219019824253,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.08041175137259464,
+          "mode_percentages": {
+            "CORRECT": 1.0,
+            "BOUND": 0.0,
+            "ABSTAIN": 0.0
+          },
+          "governance_privacy_pass_rate": 1.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        }
+      ]
+    },
+    {
+      "scenario": "C3_selection_on_x",
+      "replications": 50,
+      "n_samples": 1000,
+      "mean_eligible_n": 1000.0,
+      "mean_eligible_fraction": 1.0,
+      "methods": [
+        {
+          "method": "Naive_Observed_Mean",
+          "true_risk": 0.45531999999999995,
+          "bias": -0.024451583389751383,
+          "rmse": 0.030900255549367598,
+          "coverage": 0.86,
+          "conditional_coverage": 0.86,
+          "mean_width": 0.08683326358053041,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "Unprotected_AIPW",
+          "true_risk": 0.45531999999999995,
+          "bias": 0.0012296743413867605,
+          "rmse": 0.01838209296575893,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.08747285066188644,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "DATALYFE_Three_Mode",
+          "true_risk": 0.45531999999999995,
+          "bias": 0.0012296743413867605,
+          "rmse": 0.01838209296575893,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.08747285066188644,
+          "mode_percentages": {
+            "CORRECT": 1.0,
+            "BOUND": 0.0,
+            "ABSTAIN": 0.0
+          },
+          "governance_privacy_pass_rate": 1.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        }
+      ]
+    },
+    {
+      "scenario": "C4_selection_on_y",
+      "replications": 50,
+      "n_samples": 1000,
+      "mean_eligible_n": 1000.0,
+      "mean_eligible_fraction": 1.0,
+      "methods": [
+        {
+          "method": "Naive_Observed_Mean",
+          "true_risk": 0.5011,
+          "bias": -0.29955054815506743,
+          "rmse": 0.299917637063001,
+          "coverage": 0.0,
+          "conditional_coverage": 0.0,
+          "mean_width": 0.07032774467814648,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "Unprotected_AIPW",
+          "true_risk": 0.5011,
+          "bias": -0.2992358055386757,
+          "rmse": 0.2995717695686252,
+          "coverage": 0.0,
+          "conditional_coverage": 0.0,
+          "mean_width": 0.07100006752350362,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "DATALYFE_Three_Mode",
+          "true_risk": 0.5011,
+          "bias": -0.0004439999999999811,
+          "rmse": 0.009818798297144113,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.1199568,
+          "mode_percentages": {
+            "CORRECT": 0.0,
+            "BOUND": 1.0,
+            "ABSTAIN": 0.0
+          },
+          "governance_privacy_pass_rate": 1.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        }
+      ]
+    },
+    {
+      "scenario": "C5_low_positivity",
+      "replications": 50,
+      "n_samples": 1000,
+      "mean_eligible_n": 1000.0,
+      "mean_eligible_fraction": 1.0,
+      "methods": [
+        {
+          "method": "Naive_Observed_Mean",
+          "true_risk": 0.45498,
+          "bias": -0.116462335996561,
+          "rmse": 0.1174900081397089,
+          "coverage": 0.0,
+          "conditional_coverage": 0.0,
+          "mean_width": 0.08371302591924701,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "Unprotected_AIPW",
+          "true_risk": 0.45498,
+          "bias": -0.011085811975104228,
+          "rmse": 0.07461645444111122,
+          "coverage": 0.92,
+          "conditional_coverage": 0.92,
+          "mean_width": 0.34995146857032966,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "DATALYFE_Three_Mode",
+          "true_risk": 0.45498,
+          "bias": -0.03431,
+          "rmse": 0.03569922968356601,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.25439,
+          "mode_percentages": {
+            "CORRECT": 0.0,
+            "BOUND": 1.0,
+            "ABSTAIN": 0.0
+          },
+          "governance_privacy_pass_rate": 1.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        }
+      ]
+    },
+    {
+      "scenario": "C6_classification_error",
+      "replications": 50,
+      "n_samples": 1000,
+      "mean_eligible_n": 1000.0,
+      "mean_eligible_fraction": 1.0,
+      "methods": [
+        {
+          "method": "Naive_Observed_Mean",
+          "true_risk": 0.50234,
+          "bias": 0.0030821143870584634,
+          "rmse": 0.010468684322331733,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.07141937120396483,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "Unprotected_AIPW",
+          "true_risk": 0.50234,
+          "bias": 0.0028266746260219577,
+          "rmse": 0.010247613871095617,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.07083241476335542,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "DATALYFE_Three_Mode",
+          "true_risk": 0.50234,
+          "bias": 0.0015009999999999934,
+          "rmse": 0.0075975983047276196,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.09216999999999999,
+          "mode_percentages": {
+            "CORRECT": 0.0,
+            "BOUND": 1.0,
+            "ABSTAIN": 0.0
+          },
+          "governance_privacy_pass_rate": 1.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        }
+      ]
+    },
+    {
+      "scenario": "C7_cumulative_queries",
+      "replications": 50,
+      "n_samples": 1000,
+      "mean_eligible_n": 1000.0,
+      "mean_eligible_fraction": 1.0,
+      "methods": [
+        {
+          "method": "Naive_Observed_Mean",
+          "true_risk": 0.45598000000000005,
+          "bias": -0.001532186054854915,
+          "rmse": 0.007581159780664372,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.07115958136555998,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "Unprotected_AIPW",
+          "true_risk": 0.45598000000000005,
+          "bias": -0.0014564979600727235,
+          "rmse": 0.006861546990771705,
+          "coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "mean_width": 0.07054459050658574,
+          "mode_percentages": null,
+          "governance_privacy_pass_rate": 0.0,
+          "n_point_or_midpoint_estimates": 50,
+          "n_interval_outputs": 50
+        },
+        {
+          "method": "DATALYFE_Three_Mode",
+          "true_risk": 0.45598000000000005,
+          "bias": null,
+          "rmse": null,
+          "coverage": null,
+          "conditional_coverage": null,
+          "mean_width": null,
+          "mode_percentages": {
+            "CORRECT": 0.0,
+            "BOUND": 0.0,
+            "ABSTAIN": 1.0
+          },
+          "governance_privacy_pass_rate": 1.0,
+          "n_point_or_midpoint_estimates": 0,
+          "n_interval_outputs": 0
+        }
+      ],
+      "query_sequence": {
+        "n_rounds": 5,
+        "query_offsets_days": [
+          1,
+          6,
+          11,
+          16,
+          21
+        ],
+        "mean_cohort_size_by_round": [
+          600.0,
+          700.0,
+          800.0,
+          997.0,
+          1000.0
+        ],
+        "mean_new_records_by_round": [
+          600.0,
+          100.0,
+          100.0,
+          197.0,
+          3.0
+        ],
+        "release_rate_by_round": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "abstain_rate_by_round": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "mean_cumulative_drift_by_round": [
+          0.0,
+          0.05999999999999996,
+          0.07999999999999999,
+          0.19849548645937815,
+          0.20149548645937818
+        ],
+        "abstain_reason_rates_by_round": [
+          {},
+          {},
+          {},
+          {},
+          {
+            "CUMULATIVE_DRIFT_THRESHOLD": 1.0,
+            "SMALL_CELL_SUPPRESSION": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "notes": {
+    "risk_scale": "population mean of binary outcome in [0, 1]",
+    "bound_point_proxy": "BOUND bias/RMSE use the interval midpoint; no point estimate is asserted",
+    "coverage": "unconditional coverage counts abstentions as non-coverage when any interval is emitted; null when every replication abstains and zero intervals are emitted",
+    "conditional_coverage": "coverage among CORRECT or BOUND outputs",
+    "q_semantics": "RegimeM1Data.q is the observed rate; missing rate is 1 - q",
+    "cumulative_query_drift": "sum of total-variation distances between consecutive cumulative query cohorts"
+  }
+}
