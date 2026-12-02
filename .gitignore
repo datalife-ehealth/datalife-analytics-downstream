@@ -52,10 +52,26 @@ wandb/
 !.env.example
 *.pem
 *.key
+*.token
+*.secret
 
 # Editors and operating systems
 .idea/
 .vscode/
+.cursor/
 .DS_Store
 Thumbs.db
 *.log
+
+# Research drafts and local-only working material
+*.docx
+*.pdf
+*.tex
+*.png
+*.jpg
+*.jpeg
+*.prompt
+*.prompt.md
+notes/
+personal_notes/
+prompts/

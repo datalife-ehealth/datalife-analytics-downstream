@@ -37,7 +37,7 @@ def test_complete_outcomes_reduce_to_sample_mean_and_its_standard_error():
     assert result.clipped_count == 0
     assert isinstance(result, AIPWMeanResult)
     with pytest.raises(AttributeError):
-        result.estimate = 0.0
+        result.estimate = 0.0  # type: ignore[misc]
 
 
 def test_all_censored_outcomes_fail_closed():
