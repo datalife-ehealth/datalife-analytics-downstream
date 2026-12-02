@@ -62,12 +62,44 @@ def test_not_resulted_is_the_only_censoring_reason_and_is_derived_as_r_zero():
     bad = _slice()
     bad.loc[4, "missing_reason"] = "capacity"
     with pytest.raises(GovernedSliceError, match="not_resulted"):
-        validate_governed_slice(bad, ["baseline_score"])
+        validate_governed_slice(
+            bad, ["baseline_score"], query_time=datetime(2026, 2, 1, tzinfo=UTC)
+        )
 
     bad = _slice()
     bad.loc[30, "missing_reason"] = "not_resulted"
     with pytest.raises(GovernedSliceError, match="observed value"):
-        validate_governed_slice(bad, ["baseline_score"])
+        validate_governed_slice(
+            bad, ["baseline_score"], query_time=datetime(2026, 2, 1, tzinfo=UTC)
+        )
+
+
+def test_slice_contract_requires_query_time_for_temporal_validation():
+    frame = _slice()
+
+    with pytest.raises(TypeError):
+        validate_governed_slice(frame, ["baseline_score"])
+    with pytest.raises(GovernedSliceError, match="query_time"):
+        validate_governed_slice(frame, ["baseline_score"], query_time=None)
+
+
+def test_slice_contract_preserves_nanosecond_ordering():
+    frame = _slice()
+    frame["event_time"] = frame["event_time"].astype(object)
+    frame.loc[30, "event_time"] = "2026-02-01T00:00:00.000000100Z"
+    validate_governed_slice(
+        frame,
+        ["baseline_score"],
+        query_time="2026-02-01T00:00:00.000000900Z",
+    )
+
+    frame.loc[30, "event_time"] = "2026-02-01T00:00:00.000000900Z"
+    with pytest.raises(GovernedSliceError, match="strictly before query_time"):
+        validate_governed_slice(
+            frame,
+            ["baseline_score"],
+            query_time="2026-02-01T00:00:00.000000900Z",
+        )
 
 
 @pytest.mark.parametrize(
@@ -102,11 +134,27 @@ def test_slice_contract_fails_closed(mutation: str, message: str):
 def test_slice_contract_rejects_unknown_covariates_and_invalid_values():
     frame = _slice()
     with pytest.raises(GovernedSliceError, match="missing required columns or covariates"):
-        validate_governed_slice(frame, ["unprovided"])
+        validate_governed_slice(frame, ["unprovided"], query_time=datetime(2026, 2, 1, tzinfo=UTC))
 
     frame.loc[30, "value"] = 1.5
     with pytest.raises(GovernedSliceError, match=r"finite and in \[0, 1\]"):
-        validate_governed_slice(frame, ["baseline_score"])
+        validate_governed_slice(
+            frame, ["baseline_score"], query_time=datetime(2026, 2, 1, tzinfo=UTC)
+        )
+
+
+def test_adapter_rejects_tilde_p_when_reason_share_does_not_match_slice():
+    with pytest.raises(GovernedSliceError, match="tilde_p"):
+        build_regime_views(
+            _slice(),
+            ["baseline_score"],
+            reason_names=("not_resulted",),
+            tilde_p=np.array([0.2]),
+            m_k=np.array([0.5]),
+            delta_k=np.array([0.1]),
+            epsilon=0.05,
+            query_time=datetime(2026, 2, 1, tzinfo=UTC),
+        )
 
 
 def test_sensitivity_and_reason_inputs_are_required_explicitly():

@@ -24,23 +24,36 @@ class GovernedSliceError(ValueError):
     """Raised when a governed slice does not satisfy its release contract."""
 
 
-def _utc_instant(value: Any, field: str) -> datetime:
-    """Parse an aware UTC timestamp without silently converting another zone."""
+def _utc_instant(value: Any, field: str) -> pd.Timestamp:
+    """Parse an aware UTC timestamp while preserving sub-microsecond precision."""
     if isinstance(value, str):
         text = value[:-1] + "+00:00" if value.endswith("Z") else value
         try:
-            value = datetime.fromisoformat(text)
-        except ValueError as exc:
+            # Validate the ISO-8601 shape without using the resulting datetime for
+            # comparison: datetime truncates fractional seconds beyond 6 digits.
+            datetime.fromisoformat(text)
+            timestamp = pd.Timestamp(text)
+        except (TypeError, ValueError, OverflowError) as exc:
             raise GovernedSliceError(f"{field} must be an ISO UTC timestamp") from exc
     elif isinstance(value, np.datetime64):
-        value = pd.Timestamp(value).to_pydatetime()
+        try:
+            timestamp = pd.Timestamp(value)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise GovernedSliceError(f"{field} must be a timezone-aware UTC timestamp") from exc
+    elif isinstance(value, datetime):
+        try:
+            timestamp = pd.Timestamp(value)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise GovernedSliceError(f"{field} must be a timezone-aware UTC timestamp") from exc
+    else:
+        raise GovernedSliceError(f"{field} must be a timezone-aware UTC timestamp")
 
-    if not isinstance(value, datetime) or value.tzinfo is None:
+    if pd.isna(timestamp) or timestamp.tzinfo is None:
         raise GovernedSliceError(f"{field} must be timezone-aware UTC")
     try:
-        if value.utcoffset() != timedelta(0):
+        if timestamp.utcoffset() != timedelta(0):
             raise GovernedSliceError(f"{field} must be timezone-aware UTC")
-        return value.astimezone(UTC)
+        return timestamp.tz_convert(UTC)
     except (OverflowError, TypeError, ValueError) as exc:
         if isinstance(exc, GovernedSliceError):
             raise
@@ -60,7 +73,7 @@ def validate_governed_slice(
     slice_df: pd.DataFrame,
     covariate_cols: list[str] | tuple[str, ...],
     *,
-    query_time: datetime | str | None = None,
+    query_time: datetime | str | np.datetime64 | pd.Timestamp,
 ) -> None:
     """Validate row shape, pseudonymous keys, UTC ordering, and censoring semantics.
 
@@ -100,12 +113,12 @@ def validate_governed_slice(
     if subject_keys.duplicated().any():
         raise GovernedSliceError("slice contains duplicate subject_key values")
 
-    query_instant = _utc_instant(query_time, "query_time") if query_time is not None else None
+    query_instant = _utc_instant(query_time, "query_time")
     for event_value, outcome, missing_reason in zip(
         slice_df["event_time"], slice_df["value"], slice_df["missing_reason"], strict=True
     ):
         event_instant = _utc_instant(event_value, "event_time")
-        if query_instant is not None and event_instant >= query_instant:
+        if event_instant >= query_instant:
             raise GovernedSliceError("event_time must be strictly before query_time")
 
         value_missing = _is_missing(outcome)

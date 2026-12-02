@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from datetime import datetime
 
 import numpy as np
 import pandas as pd
@@ -42,13 +42,14 @@ def build_regime_views(
     delta_k: ArrayLike,
     epsilon: float,
     class_acc_lower: ArrayLike | None = None,
-    query_time: Any | None = None,
+    query_time: datetime | str | np.datetime64 | pd.Timestamp,
 ) -> RegimeViews:
     """Build M0-M3 inputs without reordering rows or inferring sensitivity values.
 
     ``reason_names``, ``tilde_p``, ``m_k``, ``delta_k``, and ``epsilon`` are
-    explicit caller inputs. The typed regime classes validate their ranges and
-    consistency with the observed rate.
+    explicit caller inputs. ``tilde_p`` must contain the observed share of each
+    missing reason over the full slice. The typed regime classes validate the
+    remaining ranges and consistency with the observed rate.
     """
     validate_governed_slice(slice_df, covariate_cols, query_time=query_time)
     covariates = tuple(covariate_cols)
@@ -76,9 +77,21 @@ def build_regime_views(
     q = float(observed.mean())
     a = float(observed_losses.mean()) if observed_losses.size else 0.0
 
+    reason_names_values = tuple(reason_names)
     observed_reason_names = set(slice_df.loc[~observed, "missing_reason"].dropna().astype(str))
-    if not set(observed_reason_names).issubset(set(reason_names)):
+    if not observed_reason_names.issubset(set(reason_names_values)):
         raise GovernedSliceError("reason_names do not cover slice missing_reason values")
+    expected_tilde_p = np.array(
+        [
+            float((slice_df["missing_reason"] == reason).sum()) / total_n
+            for reason in reason_names_values
+        ],
+        dtype=np.float64,
+    )
+    if tilde_p_values.ndim != 1 or tilde_p_values.size != expected_tilde_p.size:
+        raise GovernedSliceError("tilde_p must have one entry per reason_name")
+    if not np.allclose(tilde_p_values, expected_tilde_p, rtol=1e-9, atol=1e-9):
+        raise GovernedSliceError("tilde_p must match missing_reason shares over the full slice")
 
     m0 = RegimeM0Data(observed_losses=observed_losses)
     m1 = RegimeM1Data(
@@ -92,7 +105,7 @@ def build_regime_views(
         total_n=total_n,
         q=q,
         a=a,
-        reason_names=tuple(reason_names),
+        reason_names=reason_names_values,
         tilde_p=tilde_p_values,
         m_k=m_k_values,
         delta_k=delta_k_values,
@@ -104,7 +117,7 @@ def build_regime_views(
         total_n=total_n,
         q=q,
         a=a,
-        reason_names=tuple(reason_names),
+        reason_names=reason_names_values,
         tilde_p=tilde_p_values,
         m_k=m_k_values,
         delta_k=delta_k_values,
